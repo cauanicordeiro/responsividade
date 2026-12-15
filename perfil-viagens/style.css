@@ -1,0 +1,220 @@
+/* Perfil de viagens — responsivo (Mobile First)
+   Identidade caucode_: verde musgo + amarelo. Grade de 8px, escala 32/24/20/16/14. */
+
+:root {
+  --fundo: #1e2619;
+  --superficie: #2a3521;
+  --borda: #3d4d2e;
+  --verde-suave: #a8c686;
+  --amarelo: #ffc93c;
+  --texto: #f6f1e3;
+  --raio-card: 16px;
+  --fonte: "Nunito", "Quicksand", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.logo {
+  font-weight: 800;
+}
+
+.logo-cursor {
+  color: var(--amarelo);
+}
+
+/* ---------- Capa ---------- */
+.capa-foto {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* ---------- Conteúdo ---------- */
+.conteudo {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* Perfil: empilhado e centralizado no mobile */
+.perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  margin-top: -56px;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--fundo);
+  object-fit: cover;
+}
+
+.perfil h1 {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.perfil-bio {
+  color: var(--verde-suave);
+  max-width: 32rem;
+  margin-top: 8px;
+}
+
+.estatisticas {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  list-style: none;
+  margin-top: 16px;
+}
+
+.estatisticas li {
+  display: flex;
+  flex-direction: column;
+}
+
+.estatisticas strong {
+  font-size: 20px;
+  color: var(--amarelo);
+}
+
+.estatisticas span {
+  font-size: 14px;
+  color: var(--verde-suave);
+}
+
+/* ---------- Galeria: 1 coluna no mobile ---------- */
+.galeria {
+  margin-top: 48px;
+}
+
+.galeria h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.galeria h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: var(--amarelo);
+  border-radius: 999px;
+  margin-top: 8px;
+}
+
+.grade-fotos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.foto {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.foto:hover {
+  transform: translateY(-4px);
+  border-color: var(--verde-suave);
+}
+
+.foto img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.foto figcaption {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 16px;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  text-align: center;
+  padding: 32px 16px 40px;
+  border-top: 1px solid var(--borda);
+  color: var(--verde-suave);
+  font-size: 14px;
+}
+
+/* ---------- Tablet: 2 colunas ---------- */
+@media (min-width: 640px) {
+  .capa-foto {
+    height: 280px;
+  }
+
+  .grade-fotos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Desktop: perfil lado a lado, 3 colunas ---------- */
+@media (min-width: 960px) {
+  .capa-foto {
+    height: 360px;
+  }
+
+  .perfil {
+    flex-direction: row;
+    align-items: flex-end;
+    text-align: left;
+  }
+
+  .perfil-bio {
+    margin-left: 0;
+  }
+
+  .estatisticas {
+    justify-content: flex-start;
+  }
+
+  .grade-fotos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto {
+    transition: none;
+  }
+
+  .foto:hover {
+    transform: none;
+  }
+}

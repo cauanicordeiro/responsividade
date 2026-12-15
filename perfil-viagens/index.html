@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfil de viagens — Cauani</title>
+  <meta name="description" content="Perfil de viagens com galeria de fotos responsiva." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="capa">
+    <img
+      class="capa-foto"
+      src="https://picsum.photos/seed/viagem-capa/1600/500"
+      alt="Paisagem de viagem ao entardecer"
+      width="1600"
+      height="500"
+    />
+  </header>
+
+  <main class="conteudo">
+    <section class="perfil" aria-labelledby="nome-perfil">
+      <img
+        class="avatar"
+        src="https://picsum.photos/seed/viagem-avatar/240/240"
+        alt="Foto de perfil da viajante"
+        width="120"
+        height="120"
+      />
+      <div class="perfil-dados">
+        <h1 id="nome-perfil">Cauani Cordeiro</h1>
+        <p class="perfil-bio">Desenvolvedora e viajante nas horas vagas. Colecionando pôr do sol e cafés pelo Brasil ☕✨</p>
+        <ul class="estatisticas">
+          <li><strong>24</strong><span>viagens</span></li>
+          <li><strong>12</strong><span>cidades</span></li>
+          <li><strong>3</strong><span>países</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="galeria" aria-labelledby="titulo-galeria">
+      <h2 id="titulo-galeria">Minhas viagens</h2>
+      <div class="grade-fotos">
+        <figure class="foto">
+          <img src="https://picsum.photos/seed/viagem-1/600/450" alt="Praia com mar calmo e céu azul" width="600" height="450" loading="lazy" />
+          <figcaption>Florianópolis, SC</figcaption>
+        </figure>
+        <figure class="foto">
+          <img src="https://picsum.photos/seed/viagem-2/600/450" alt="Montanhas ao amanhecer" width="600" height="450" loading="lazy" />
+          <figcaption>Serra Catarinense, SC</figcaption>
+        </figure>
+        <figure class="foto">
+          <img src="https://picsum.photos/seed/viagem-3/600/450" alt="Cidade histórica com ruas de pedra" width="600" height="450" loading="lazy" />
+          <figcaption>Ouro Preto, MG</figcaption>
+        </figure>
+        <figure class="foto">
+          <img src="https://picsum.photos/seed/viagem-4/600/450" alt="Cachoeira cercada por mata verde" width="600" height="450" loading="lazy" />
+          <figcaption>Chapada dos Veadeiros, GO</figcaption>
+        </figure>
+        <figure class="foto">
+          <img src="https://picsum.photos/seed/viagem-5/600/450" alt="Dunas de areia branca com lagoa" width="600" height="450" loading="lazy" />
+          <figcaption>Lençóis Maranhenses, MA</figcaption>
+        </figure>
+        <figure class="foto">
+          <img src="https://picsum.photos/seed/viagem-6/600/450" alt="Pôr do sol sobre o mar" width="600" height="450" loading="lazy" />
+          <figcaption>Rio de Janeiro, RJ</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Feito com 💛 por <span class="logo">caucode<span class="logo-cursor">_</span></span></p>
+  </footer>
+</body>
+</html>
