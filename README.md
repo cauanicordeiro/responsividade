@@ -1,3 +1,5 @@
+▶ Ver funcionando: https://cauanicordeiro.github.io/responsividade/
+
 # Responsividade — 3 mini-projetos 📱
 
 Desafio prático de responsividade do curso FullStack da Rocketseat: três páginas pensadas para desktop e adaptadas para tablet e mobile com media queries, seguindo a abordagem **Mobile First**.
