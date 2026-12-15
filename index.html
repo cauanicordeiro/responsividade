@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsividade — 3 mini-projetos</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1E2619;
+      color: #F6F1E3;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header { padding: 24px 32px; }
+    .logo { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: #FFC93C; }
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin-bottom: 12px; }
+    h1 strong { color: #FFC93C; }
+    .intro { opacity: 0.85; max-width: 560px; line-height: 1.6; margin-bottom: 36px; }
+    .projetos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      display: block;
+      color: #F6F1E3;
+      text-decoration: none;
+      border: 1px solid rgba(246, 241, 227, 0.25);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover, .card:focus-visible {
+      border-color: #FFC93C;
+      transform: translateY(-4px);
+    }
+    .card .numero { color: #FFC93C; font-weight: 800; font-size: 14px; letter-spacing: 2px; }
+    .card h2 { font-size: 22px; margin: 10px 0 8px; }
+    .card p { opacity: 0.8; line-height: 1.5; font-size: 15px; }
+    .card .abrir { display: inline-block; margin-top: 16px; color: #FFC93C; font-weight: 700; }
+    footer {
+      padding: 24px 32px;
+      border-top: 1px solid rgba(246, 241, 227, 0.15);
+      font-size: 14px;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">caucode<span>_</span></div>
+  </header>
+  <main>
+    <h1>Responsividade — <strong>3 mini-projetos</strong></h1>
+    <p class="intro">Três mini-projetos responsivos criados nos estudos de FullStack. Escolha um para ver funcionando:</p>
+    <nav class="projetos">
+      <a class="card" href="./perfil-viagens/">
+        <span class="numero">01</span>
+        <h2>Perfil de Viagens</h2>
+        <p>Página de perfil de viagens com layout adaptável a diferentes telas.</p>
+        <span class="abrir">Abrir projeto →</span>
+      </a>
+      <a class="card" href="./portal-noticias/">
+        <span class="numero">02</span>
+        <h2>Portal de Notícias</h2>
+        <p>Portal de notícias com grade responsiva de matérias.</p>
+        <span class="abrir">Abrir projeto →</span>
+      </a>
+      <a class="card" href="./formulario-matricula/">
+        <span class="numero">03</span>
+        <h2>Formulário de Matrícula</h2>
+        <p>Formulário de matrícula escolar responsivo.</p>
+        <span class="abrir">Abrir projeto →</span>
+      </a>
+    </nav>
+  </main>
+  <footer>Feito por Cauani Cordeiro · caucode_</footer>
+</body>
+</html>
