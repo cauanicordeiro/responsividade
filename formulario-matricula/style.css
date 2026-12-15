@@ -1,0 +1,309 @@
+/* Formulário de matrícula — responsivo (Mobile First)
+   Identidade caucode_: verde musgo + amarelo. Grade de 8px, escala 32/24/20/16/14. */
+
+:root {
+  --fundo: #1e2619;
+  --superficie: #2a3521;
+  --campo: #232d1c;
+  --borda: #3d4d2e;
+  --verde-suave: #a8c686;
+  --amarelo: #ffc93c;
+  --texto: #f6f1e3;
+  --texto-sobre-amarelo: #1e2619;
+  --erro: #ff8a7a;
+  --raio-card: 16px;
+  --fonte: "Nunito", "Quicksand", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255, 201, 60, 0.1), transparent),
+    var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.logo {
+  font-weight: 800;
+}
+
+.logo-cursor {
+  color: var(--amarelo);
+}
+
+.conteudo {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 40px 16px 48px;
+}
+
+.cabecalho {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.selo {
+  display: inline-block;
+  color: var(--verde-suave);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.cabecalho h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.cabecalho p {
+  color: var(--verde-suave);
+}
+
+fieldset {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  background: var(--superficie);
+  padding: 24px 24px 32px;
+  margin-bottom: 24px;
+}
+
+legend {
+  font-weight: 800;
+  font-size: 20px;
+  padding: 0 8px;
+}
+
+/* Grade de campos: 1 coluna no mobile, empilhando tudo */
+.grade-campos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.campo label,
+.rotulo-grupo {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.obrigatorio {
+  color: var(--amarelo);
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 48px;
+  background: var(--campo);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 16px;
+  padding: 12px 16px;
+  transition: border-color 0.2s ease;
+}
+
+input:hover,
+select:hover {
+  border-color: var(--verde-suave);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--amarelo);
+}
+
+input:disabled,
+select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Erros com ícone + texto */
+.erro {
+  display: none;
+  color: var(--erro);
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.erro::before {
+  content: "⚠ ";
+}
+
+.campo.invalido .erro {
+  display: block;
+}
+
+.campo.invalido input,
+.campo.invalido select {
+  border-color: var(--erro);
+}
+
+/* Segmentado (turno/modalidade), alvo de 48px */
+.segmentado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.segmento {
+  position: relative;
+}
+
+.segmento input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.segmento span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--campo);
+  font-weight: 700;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.segmento:hover span {
+  border-color: var(--verde-suave);
+}
+
+.segmento input:checked + span {
+  background: var(--amarelo);
+  color: var(--texto-sobre-amarelo);
+  border-color: var(--amarelo);
+}
+
+.segmento input:focus-visible + span {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.campo-checkbox {
+  margin-top: 24px;
+}
+
+.checkbox {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.checkbox input {
+  width: 24px;
+  height: 24px;
+  min-height: auto;
+  margin-top: 2px;
+  accent-color: var(--amarelo);
+  flex-shrink: 0;
+}
+
+/* Botão primário */
+.botao-enviar {
+  width: 100%;
+  min-height: 56px;
+  background: var(--amarelo);
+  color: var(--texto-sobre-amarelo);
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 16px;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.botao-enviar:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 201, 60, 0.25);
+}
+
+.botao-enviar:active {
+  transform: translateY(0);
+}
+
+.botao-enviar:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.sucesso {
+  margin-top: 16px;
+  text-align: center;
+  background: rgba(168, 198, 134, 0.15);
+  border: 1px solid var(--verde-suave);
+  border-radius: var(--raio-card);
+  padding: 16px;
+  font-weight: 700;
+}
+
+.rodape {
+  text-align: center;
+  padding: 32px 16px 40px;
+  border-top: 1px solid var(--borda);
+  color: var(--verde-suave);
+  font-size: 14px;
+}
+
+/* ---------- Tablet/Desktop: grade de 2 colunas ---------- */
+@media (min-width: 720px) {
+  .grade-campos {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+  }
+
+  .campo-largo {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .botao-enviar:hover {
+    transform: none;
+  }
+}
